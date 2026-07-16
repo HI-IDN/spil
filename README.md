@@ -32,4 +32,5 @@ just scripts, static datasets, and teaching examples.
 Data is sourced from [BoardGameGeek](https://boardgamegeek.com) via their XML
 API under a non-commercial license, in accordance with the
 [BGG XML API terms of use](https://boardgamegeek.com/xmlapi/termsofuse).
-The "Powered by BGG" logo will accompany the first dataset release.
+
+[![Powered by BGG](assets/powered-by-bgg.png)](https://boardgamegeek.com)
