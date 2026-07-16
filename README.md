@@ -29,11 +29,13 @@ assignments (e.g. Information Engineering, IÐN302G).
 - **Derived datasets** (CSV) committed to the repository and refreshed roughly
   once a year before semester start. Students work with these prepared
   datasets and do not query the API themselves.
-- **A report** of worked examples built from the datasets, updated on the same
-  yearly cadence.
+- **A report** of worked examples built from the datasets, published as a
+  static documentation site (GitHub Pages) and updated on the same yearly
+  cadence.
 
-Out of scope: this is not a website, service, or mirror of BGG's database —
-just scripts, static datasets, and teaching examples.
+Out of scope: no dynamic service, no live API-backed website, and no mirror of
+BGG's database — the docs site is static content regenerated at each refresh,
+alongside scripts, datasets, and teaching examples.
 
 ## Data attribution
 
