@@ -19,7 +19,8 @@ the University of Iceland.
 Show students how a real-world API becomes a real-world dataset: requesting data
 from the BGG XML API, parsing it, and shaping it into datasets ready for analysis —
 graphs, networks, ratings, and play statistics — for use in course material and
-assignments (e.g. Information Engineering, IÐN302G).
+assignments, e.g. [Information Engineering (IÐN302G)](https://github.com/HI-IDN/IDN302G)
+and [Business Intelligence (IÐN610M)](https://github.com/HI-IDN/IDN610M).
 
 ## Scope
 
@@ -29,20 +30,17 @@ assignments (e.g. Information Engineering, IÐN302G).
   [registered BGG application](https://boardgamegeek.com/applications).
 - **Derived datasets** (CSV) committed to the repository and refreshed roughly
   once a year before semester start. Students work with these prepared
-  datasets and do not query the API themselves. Since the code is open source,
-  anyone can nevertheless reproduce the datasets from scratch — using their own
-  API token.
+  datasets and do not query the API themselves.
 - **A report** of worked examples built from the datasets — this site — updated
   on the same yearly cadence.
 
-Out of scope: no dynamic service, no live API-backed website, and no mirror of
-BGG's database — this site is static content regenerated at each refresh,
-alongside scripts, datasets, and teaching examples.
+!!! info "Out of scope"
+    No dynamic service, no live API-backed website, and no mirror of BGG's
+    database — this site is static content regenerated at each refresh,
+    alongside scripts, datasets, and teaching examples.
 
 ## Data attribution
 
 Data is sourced from [BoardGameGeek](https://boardgamegeek.com) via their XML
 API under a non-commercial license, in accordance with the
 [BGG XML API terms of use](https://boardgamegeek.com/xmlapi/termsofuse).
-
-[![Powered by BGG](assets/powered-by-bgg.png){ .pbgg width="300" }](https://boardgamegeek.com)

@@ -49,10 +49,19 @@
 }
 
 /* BGG requires the Powered by BGG logo text to remain legible; the logo's
-   navy text disappears on the dark theme without a light backing. */
-.pbgg {
+   navy text needs a white backing on the blue footer. */
+.pbgg-footer {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin-left: auto;
   background: #fff;
-  padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
-  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.4rem;
+}
+
+.pbgg-footer img {
+  display: block;
+  height: 1.8rem;
+  width: auto;
 }

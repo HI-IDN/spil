@@ -6,6 +6,7 @@ repo_name: HI-IDN/spil
 
 theme:
   name: material
+  custom_dir: overrides
   font:
     text: Jost
     code: Roboto Mono
