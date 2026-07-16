@@ -1,9 +1,17 @@
-# bgg-datasets
+# spil
 
 Real-world datasets from the [BoardGameGeek](https://boardgamegeek.com) XML API,
 built for teaching at the Industrial Engineering Department, University of Iceland.
 
 > **Status:** placeholder — awaiting approval of our BGG XML API application.
+
+## Why *spil*?
+
+*Spil* is the Icelandic word for a game, covering board games and card games
+alike — exactly the range of data this project works with. Board gamers will
+recognize its German cousin *Spiel*, familiar from the Spiel des Jahres award
+and the SPIEL fair in Essen. A short name from home, for a project built at
+the University of Iceland.
 
 ## Aim
 
