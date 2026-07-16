@@ -28,7 +28,9 @@ assignments (e.g. Information Engineering, IÐN302G).
   [registered BGG application](https://boardgamegeek.com/applications).
 - **Derived datasets** (CSV) committed to the repository and refreshed roughly
   once a year before semester start. Students work with these prepared
-  datasets and do not query the API themselves.
+  datasets and do not query the API themselves. Since the code is open source,
+  anyone can nevertheless reproduce the datasets from scratch — using their own
+  API token.
 - **A report** of worked examples built from the datasets, published as a
   static documentation site (GitHub Pages) and updated on the same yearly
   cadence.

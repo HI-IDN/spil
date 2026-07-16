@@ -6,16 +6,19 @@ repo_name: HI-IDN/spil
 
 theme:
   name: material
+  font:
+    text: Jost
+    code: Roboto Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: deep purple
+      primary: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep purple
+      primary: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
