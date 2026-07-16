@@ -1,4 +1,4 @@
-# spil
+# Spil
 
 Real-world datasets from the [BoardGameGeek](https://boardgamegeek.com) XML API,
 built for teaching at the Industrial Engineering Department, University of Iceland.
