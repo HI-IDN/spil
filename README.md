@@ -1,0 +1,35 @@
+# bgg-datasets
+
+Real-world datasets from the [BoardGameGeek](https://boardgamegeek.com) XML API,
+built for teaching at the Industrial Engineering Department, University of Iceland.
+
+> **Status:** placeholder — awaiting approval of our BGG XML API application.
+
+## Aim
+
+Show students how a real-world API becomes a real-world dataset: requesting data
+from the BGG XML API, parsing it, and shaping it into datasets ready for analysis —
+graphs, networks, ratings, and play statistics — for use in course material and
+assignments (e.g. Information Engineering, IÐN302G).
+
+## Scope
+
+- **Fetch scripts** that download board game data (plays, collections, game
+  metadata) from the BGG XML API. The scripts contain no credentials: anyone
+  running them must supply their own API token from their own
+  [registered BGG application](https://boardgamegeek.com/applications).
+- **Derived datasets** (CSV) committed to the repository and refreshed roughly
+  once a year before semester start. Students work with these prepared
+  datasets and do not query the API themselves.
+- **A report** of worked examples built from the datasets, updated on the same
+  yearly cadence.
+
+Out of scope: this is not a website, service, or mirror of BGG's database —
+just scripts, static datasets, and teaching examples.
+
+## Data attribution
+
+Data is sourced from [BoardGameGeek](https://boardgamegeek.com) via their XML
+API under a non-commercial license, in accordance with the
+[BGG XML API terms of use](https://boardgamegeek.com/xmlapi/termsofuse).
+The "Powered by BGG" logo will accompany the first dataset release.
