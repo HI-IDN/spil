@@ -1,0 +1,8 @@
+/* BGG requires the Powered by BGG logo text to remain legible; the logo's
+   navy text disappears on the dark theme without a light backing. */
+.pbgg {
+  background: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+}

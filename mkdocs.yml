@@ -1,0 +1,38 @@
+site_name: spil
+site_description: Real-world tabletop game datasets for teaching, built from the BoardGameGeek XML API
+site_url: https://hi-idn.github.io/spil/
+repo_url: https://github.com/HI-IDN/spil
+repo_name: HI-IDN/spil
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - content.code.copy
+
+copyright: >
+  Data © <a href="https://boardgamegeek.com">BoardGameGeek</a>, used under a
+  non-commercial license — Industrial Engineering, University of Iceland
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+
+nav:
+  - Home: index.md
