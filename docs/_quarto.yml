@@ -20,8 +20,8 @@ website:
     location: navbar
     type: overlay
   navbar:
-    logo: img/hi/hi_named_logo-is.svg
-    logo-alt: "Háskóli Íslands"
+    logo: img/hi/hi_named_logo-en.svg
+    logo-alt: "University of Iceland"
     background: primary
     left:
       - text: Home
@@ -56,7 +56,8 @@ website:
   page-footer:
     left: >
       Data © [BoardGameGeek](https://boardgamegeek.com), used under a
-      non-commercial license · Industrial Engineering, University of Iceland
+      non-commercial license
+    center: "Industrial Engineering, University of Iceland"
     right: >
       <a href="https://boardgamegeek.com" class="pbgg-footer" title="Powered by BGG">
         <img src="img/bgg/powered-by-bgg.png" alt="Powered by BGG">

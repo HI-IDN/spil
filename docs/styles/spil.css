@@ -1,10 +1,27 @@
 /* Site-specific additions on top of the quarto-hi package look
    (hi-site.scss and hi-watermark.css, copied from HI-IDN/quarto-hi). */
 
+/* On narrow screens Quarto moves the repo actions (Edit this page / Report
+   an issue) from the margin into the footer. hi-site.scss hides them there
+   under their older class name only (.quarto-other-links). */
+.nav-footer .toc-actions {
+  display: none !important;
+}
+
 .nav-footer-left,
+.nav-footer-center,
 .nav-footer-right {
   align-items: center;
   display: flex;
+}
+
+.nav-footer-center {
+  justify-content: center;
+  min-height: 0 !important;
+}
+
+.nav-footer p {
+  margin: 0;
 }
 
 .nav-footer-right {
