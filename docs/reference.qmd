@@ -2,7 +2,11 @@
 title: "Reference"
 ---
 
-## `spil.sync(username, data_dir, token, *, links=True, db=True)`
+## `sync`
+
+```python
+spil.sync(username, data_dir, token, *, links=True, db=True)
+```
 
 Fetch everything for one BGG user and write it into `data_dir`.
 
@@ -14,12 +18,20 @@ Fetch everything for one BGG user and write it into `data_dir`.
 | `links` | `bool` | Also fetch expansion/reimplementation links (`item_links.csv`) |
 | `db` | `bool` | Rebuild `bgg.sqlite` from the CSVs afterwards |
 
-## `spil.build_sqlite(data_dir)`
+## `build_sqlite`
+
+```python
+spil.build_sqlite(data_dir)
+```
 
 Rebuild `data_dir/bgg.sqlite` with one table per CSV in `data_dir`. Returns
 the database path. All columns are stored as text, as in the CSVs.
 
-## `spil.bgg.load_token()`
+## `load_token`
+
+```python
+spil.bgg.load_token()
+```
 
 Return the token from the `BGG_TOKEN` environment variable, or from a
 `.bgg_token` file in the current directory. Exits with a message if neither

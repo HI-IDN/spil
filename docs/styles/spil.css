@@ -1,6 +1,22 @@
 /* Site-specific additions on top of the quarto-hi package look
    (hi-site.scss and hi-watermark.css, copied from HI-IDN/quarto-hi). */
 
+/* Function names as headings: keep the heading colour and size, not the
+   pink inline-code look. */
+h2 code,
+h3 code {
+  color: inherit;
+  background: none;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+/* Long code in table cells wraps instead of widening the page. */
+td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* On narrow screens Quarto moves the repo actions (Edit this page / Report
    an issue) from the margin into the footer. hi-site.scss hides them there
    under their older class name only (.quarto-other-links). */

@@ -49,9 +49,7 @@ website:
         contents:
           - usage.qmd
           - examples.qmd
-      - section: "Reference"
-        contents:
-          - reference.qmd
+      - reference.qmd
       - plans.qmd
   page-footer:
     left: >
