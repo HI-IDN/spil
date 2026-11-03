@@ -52,12 +52,10 @@ website:
       - reference.qmd
       - plans.qmd
   page-footer:
-    left: >
-      Data © [BoardGameGeek](https://boardgamegeek.com), used under a
-      non-commercial license
-    center: "Industrial Engineering, University of Iceland"
+    left: "© Helga Ingimundardóttir, Industrial Engineering, University of Iceland"
     right: >
-      <a href="https://boardgamegeek.com" class="pbgg-footer" title="Powered by BGG">
+      <a href="https://boardgamegeek.com" class="pbgg-footer"
+         title="Data © BoardGameGeek, used under a non-commercial license">
         <img src="img/bgg/powered-by-bgg.png" alt="Powered by BGG">
       </a>
 

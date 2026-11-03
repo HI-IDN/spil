@@ -31,9 +31,10 @@ td code {
   display: flex;
 }
 
+/* Nothing is centred, and on narrow screens the empty centre column would
+   wrap onto a row of its own. */
 .nav-footer-center {
-  justify-content: center;
-  min-height: 0 !important;
+  display: none !important;
 }
 
 .nav-footer p {
@@ -43,7 +44,6 @@ td code {
 .nav-footer-right {
   justify-content: flex-end;
 }
-
 .nav-footer a::after,
 .nav-footer a .quarto-external-link {
   display: none !important;
