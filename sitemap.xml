@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-         <loc>https://hi-idn.github.io/spil/</loc>
-         <lastmod>2026-07-16</lastmod>
-    </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/install.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/reference.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/quickstart.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/usage.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/examples.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/plans.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hi-idn.github.io/spil/index.html</loc>
+    <lastmod>2026-11-03T15:02:39.232Z</lastmod>
+  </url>
 </urlset>

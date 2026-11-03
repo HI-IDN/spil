@@ -1,0 +1,278 @@
+[
+  {
+    "objectID": "install.html",
+    "href": "install.html",
+    "title": "Install",
+    "section": "",
+    "text": "Python 3.10 or newer. The package uses only the standard library.\nThis installs the spil Python package and the spil-sync command.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Install"
+    ]
+  },
+  {
+    "objectID": "install.html#bgg-api-token",
+    "href": "install.html#bgg-api-token",
+    "title": "Install",
+    "section": "BGG API token",
+    "text": "BGG API token\nSince July 2025 the BGG XML API requires a registered application and a Bearer token; anonymous requests get HTTP 401.\n\nLog in to BGG and go to https://boardgamegeek.com/applications\nCreate an application (choose Non-commercial; approval can take a week or more)\nOnce approved, click Tokens next to the application and create a token\nMake it available to spil-sync, either way works:\n\n# a: environment variable\nexport BGG_TOKEN=\"your-token\"\n\n# b: a .bgg_token file in the folder you run from; prompts without echoing\npython -c \"import getpass,pathlib; pathlib.Path('.bgg_token').write_text(getpass.getpass('BGG token: ').strip(), encoding='utf-8')\"\n\n\n\n\n\n\nWarning\n\n\n\nNever commit the token. Add .bgg_token to your .gitignore. In GitHub Actions, store it as a repository secret named BGG_TOKEN.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Install"
+    ]
+  },
+  {
+    "objectID": "install.html#from-source",
+    "href": "install.html#from-source",
+    "title": "Install",
+    "section": "From source",
+    "text": "From source\ngit clone git@github.com:HI-IDN/spil.git\ncd spil\npip install -e .",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Install"
+    ]
+  },
+  {
+    "objectID": "reference.html",
+    "href": "reference.html",
+    "title": "Reference",
+    "section": "",
+    "text": "spil.sync(username, data_dir, token, *, links=True, db=True)\nFetch everything for one BGG user and write it into data_dir.\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nusername\nstr\nBoardGameGeek username\n\n\ndata_dir\nPath\nOutput folder, created if missing\n\n\ntoken\nstr\nBGG application token\n\n\nlinks\nbool\nAlso fetch expansion/reimplementation links (item_links.csv)\n\n\ndb\nbool\nRebuild bgg.sqlite from the CSVs afterwards",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#sync",
+    "href": "reference.html#sync",
+    "title": "Reference",
+    "section": "",
+    "text": "spil.sync(username, data_dir, token, *, links=True, db=True)\nFetch everything for one BGG user and write it into data_dir.\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nusername\nstr\nBoardGameGeek username\n\n\ndata_dir\nPath\nOutput folder, created if missing\n\n\ntoken\nstr\nBGG application token\n\n\nlinks\nbool\nAlso fetch expansion/reimplementation links (item_links.csv)\n\n\ndb\nbool\nRebuild bgg.sqlite from the CSVs afterwards",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#build_sqlite",
+    "href": "reference.html#build_sqlite",
+    "title": "Reference",
+    "section": "build_sqlite",
+    "text": "build_sqlite\nspil.build_sqlite(data_dir)\nRebuild data_dir/bgg.sqlite with one table per CSV in data_dir. Returns the database path. All columns are stored as text, as in the CSVs.",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#load_token",
+    "href": "reference.html#load_token",
+    "title": "Reference",
+    "section": "load_token",
+    "text": "load_token\nspil.bgg.load_token()\nReturn the token from the BGG_TOKEN environment variable, or from a .bgg_token file in the current directory. Exits with a message if neither is set.",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#lower-level-functions",
+    "href": "reference.html#lower-level-functions",
+    "title": "Reference",
+    "section": "Lower-level functions",
+    "text": "Lower-level functions\nAll in spil.bgg, each taking the token as the last argument:\n\n\n\n\n\n\n\nFunction\nReturns\n\n\n\n\nfetch_collection(username, token)\nCollection rows, base games and expansions\n\n\nfetch_plays(username, token)\n(plays, players) rows, paged 100 at a time\n\n\nfetch_item_links(game_ids, token)\nLink rows for the given game IDs, 20 per request\n\n\nfetch_xml(path, params, token)\nParsed XML for any XML API2 endpoint, with retries on 202, 429 and 5xx",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#requests-and-limits",
+    "href": "reference.html#requests-and-limits",
+    "title": "Reference",
+    "section": "Requests and limits",
+    "text": "Requests and limits\nspil-sync pauses two seconds between requests and backs off on HTTP 429 and 5xx, up to ten attempts per request. HTTP 401 means the token was rejected; check that the application is approved.",
+    "crumbs": [
+      "Home",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "quickstart.html",
+    "href": "quickstart.html",
+    "title": "Quickstart",
+    "section": "",
+    "text": "From install to a queryable database of one user’s plays.\npip install git+https://github.com/HI-IDN/spil.git\nspil-sync USERNAME\nsqlite3 data/bgg.sqlite \"SELECT game_name, SUM(quantity) AS plays FROM plays GROUP BY game_id ORDER BY plays DESC LIMIT 10\"\nspil-sync writes four CSV files and a SQLite database to ./data. A user with a couple of thousand plays takes a few minutes, because the sync pauses between requests to be polite to BGG.\n\n\n\n\n\n\nTip\n\n\n\nThe CSVs are the part worth keeping in git. See the guide for the data layout and how re-syncing works.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Quickstart"
+    ]
+  },
+  {
+    "objectID": "usage.html",
+    "href": "usage.html",
+    "title": "Usage",
+    "section": "",
+    "text": "Command\nWhat it does\n\n\n\n\nspil-sync USERNAME\nFetch collection, plays and game links; rebuild the database\n\n\nspil-sync USERNAME --data-dir out\nWrite somewhere other than ./data\n\n\nspil-sync USERNAME --skip-links\nSkip the expansion/reimplementation lookups\n\n\nspil-sync USERNAME --skip-db\nWrite the CSVs only",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "usage.html#command-line",
+    "href": "usage.html#command-line",
+    "title": "Usage",
+    "section": "",
+    "text": "Command\nWhat it does\n\n\n\n\nspil-sync USERNAME\nFetch collection, plays and game links; rebuild the database\n\n\nspil-sync USERNAME --data-dir out\nWrite somewhere other than ./data\n\n\nspil-sync USERNAME --skip-links\nSkip the expansion/reimplementation lookups\n\n\nspil-sync USERNAME --skip-db\nWrite the CSVs only",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "usage.html#from-python",
+    "href": "usage.html#from-python",
+    "title": "Usage",
+    "section": "From Python",
+    "text": "From Python\n\n\nsync_me.py\n\nfrom pathlib import Path\n\nfrom spil import build_sqlite, sync\nfrom spil.bgg import load_token\n\nsync(\"USERNAME\", Path(\"data\"), load_token())",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "usage.html#data-layout",
+    "href": "usage.html#data-layout",
+    "title": "Usage",
+    "section": "Data layout",
+    "text": "Data layout\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\ncollection.csv\nOne row per collection item: own/want/wishlist flags, the user’s rating, BGG rank\n\n\nplays.csv\nOne row per logged play: date, game, quantity, length, location, comments\n\n\nplay_players.csv\nOne row per player per play: name, colour, score, win, new to the game\n\n\nitem_links.csv\nExpansion and reimplementation links for every collected or played game\n\n\nbgg.sqlite\nOne table per CSV, rebuilt from them on every sync\n\n\n\nThe CSVs are the source of truth. Rows are stably sorted, so committing them to git gives a minimal, readable diff after each sync. The SQLite database is a disposable copy for querying; don’t commit it.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "usage.html#how-re-syncing-works",
+    "href": "usage.html#how-re-syncing-works",
+    "title": "Usage",
+    "section": "How re-syncing works",
+    "text": "How re-syncing works\nEvery sync fetches everything from scratch and overwrites the CSVs. Nothing records when the last sync ran. That is deliberate: BGG lets users edit and delete old plays and ratings, which an incremental sync would miss.\n\n\n\n\n\n\nWarning\n\n\n\nplay_players.csv holds the names and BGG usernames of everyone the user played with, not only the user. Think before publishing it.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "examples.html",
+    "href": "examples.html",
+    "title": "Examples",
+    "section": "",
+    "text": "most-played.sql\n\n-- most played games\nSELECT game_name, COUNT(*) AS logged, SUM(quantity) AS plays\nFROM plays GROUP BY game_id ORDER BY plays DESC LIMIT 10;\n\n\n\nwin-rate.sql\n\n-- win rate by game for one player\nSELECT p.game_name, COUNT(*) AS played, SUM(pp.win) AS wins\nFROM play_players pp JOIN plays p USING (play_id)\nWHERE pp.username = 'USERNAME'\nGROUP BY p.game_id ORDER BY played DESC;\n\n\n\nshelf-of-shame.sql\n\n-- owned but never played\nSELECT name FROM collection WHERE own = '1' AND num_plays = '0';",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#queries",
+    "href": "examples.html#queries",
+    "title": "Examples",
+    "section": "",
+    "text": "most-played.sql\n\n-- most played games\nSELECT game_name, COUNT(*) AS logged, SUM(quantity) AS plays\nFROM plays GROUP BY game_id ORDER BY plays DESC LIMIT 10;\n\n\n\nwin-rate.sql\n\n-- win rate by game for one player\nSELECT p.game_name, COUNT(*) AS played, SUM(pp.win) AS wins\nFROM play_players pp JOIN plays p USING (play_id)\nWHERE pp.username = 'USERNAME'\nGROUP BY p.game_id ORDER BY played DESC;\n\n\n\nshelf-of-shame.sql\n\n-- owned but never played\nSELECT name FROM collection WHERE own = '1' AND num_plays = '0';",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#a-personal-report-site",
+    "href": "examples.html#a-personal-report-site",
+    "title": "Examples",
+    "section": "A personal report site",
+    "text": "A personal report site\ntungufoss/spil is a use case built on this package. A GitHub Action runs spil-sync every Monday, commits only the changed CSVs, then renders a Quarto report (plays per year, new-to-me games, 100x1 and 10x10 challenges) and deploys it to GitHub Pages. The token lives in a repository secret, and the database and rendered site are never committed.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Examples"
+    ]
+  },
+  {
+    "objectID": "plans.html",
+    "href": "plans.html",
+    "title": "Plans",
+    "section": "",
+    "text": "The next step is a network of Icelandic board gamers, starting from a BGG guild of Icelandic players. The idea is to collect the same data for each member, then:\n\nfind groups who play together, from shared plays\nmeasure how connected everyone is\nsuggest connections between players, based on overlapping plays and collections\n\n\n\n\n\n\n\nNote\n\n\n\nNot started yet. Members would be included by consent only.",
+    "crumbs": [
+      "Home",
+      "Plans"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Spil",
+    "section": "",
+    "text": "Real-world datasets from the BoardGameGeek XML API, built for teaching at the Industrial Engineering Department, University of Iceland.",
+    "crumbs": [
+      "Home",
+      "Spil"
+    ]
+  },
+  {
+    "objectID": "index.html#why-spil",
+    "href": "index.html#why-spil",
+    "title": "Spil",
+    "section": "Why spil?",
+    "text": "Why spil?\nSpil is the Icelandic word for a game, covering board games and card games alike — exactly the range of data this project works with. Board gamers will recognize its German cousin Spiel, familiar from the Spiel des Jahres award and the SPIEL fair in Essen. A short name from home, for a project built at the University of Iceland.",
+    "crumbs": [
+      "Home",
+      "Spil"
+    ]
+  },
+  {
+    "objectID": "index.html#aim",
+    "href": "index.html#aim",
+    "title": "Spil",
+    "section": "Aim",
+    "text": "Aim\nShow students how a real-world API becomes a real-world dataset: requesting data from the BGG XML API, parsing it, and shaping it into datasets ready for analysis — graphs, networks, ratings, and play statistics — for use in course material and assignments, e.g. Information Engineering (IÐN302G) and Business Intelligence (IÐN610M).",
+    "crumbs": [
+      "Home",
+      "Spil"
+    ]
+  },
+  {
+    "objectID": "index.html#scope",
+    "href": "index.html#scope",
+    "title": "Spil",
+    "section": "Scope",
+    "text": "Scope\n\nA Python package that downloads board game data (plays, collections, game links) from the BGG XML API. It contains no credentials: anyone running it must supply their own API token from their own registered BGG application.\nDerived datasets (CSV), refreshed roughly once a year before semester start. Students work with these prepared datasets and do not query the API themselves.\nWorked examples built from the datasets, published on this site and updated on the same yearly cadence.\n\n\n\n\n\n\n\nNoteOut of scope\n\n\n\nNo dynamic service, no live API-backed website, and no mirror of BGG’s database. This site is static content regenerated at each refresh, alongside the package, datasets and teaching examples.",
+    "crumbs": [
+      "Home",
+      "Spil"
+    ]
+  },
+  {
+    "objectID": "index.html#data-attribution",
+    "href": "index.html#data-attribution",
+    "title": "Spil",
+    "section": "Data attribution",
+    "text": "Data attribution\nData is sourced from BoardGameGeek via their XML API under a non-commercial license, in accordance with the BGG XML API terms of use.",
+    "crumbs": [
+      "Home",
+      "Spil"
+    ]
+  }
+]

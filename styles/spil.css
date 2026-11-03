@@ -1,0 +1,66 @@
+/* Site-specific additions on top of the quarto-hi package look
+   (hi-site.scss and hi-watermark.css, copied from HI-IDN/quarto-hi). */
+
+/* Function names as headings: keep the heading colour and size, not the
+   pink inline-code look. */
+h2 code,
+h3 code {
+  color: inherit;
+  background: none;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+/* Long code in table cells wraps instead of widening the page. */
+td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* On narrow screens Quarto moves the repo actions (Edit this page / Report
+   an issue) from the margin into the footer. hi-site.scss hides them there
+   under their older class name only (.quarto-other-links). */
+.nav-footer .toc-actions {
+  display: none !important;
+}
+
+.nav-footer-left,
+.nav-footer-center,
+.nav-footer-right {
+  align-items: center;
+  display: flex;
+}
+
+/* Nothing is centred, and on narrow screens the empty centre column would
+   wrap onto a row of its own. */
+.nav-footer-center {
+  display: none !important;
+}
+
+.nav-footer p {
+  margin: 0;
+}
+
+.nav-footer-right {
+  justify-content: flex-end;
+}
+.nav-footer a::after,
+.nav-footer a .quarto-external-link {
+  display: none !important;
+}
+
+/* BGG requires the Powered by BGG logo to stay legible; a slim white
+   backing keeps the navy lettering readable on the blue footer. */
+.pbgg-footer {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.38rem;
+}
+
+.pbgg-footer img {
+  display: block;
+  height: 1.45rem;
+  width: auto;
+}
