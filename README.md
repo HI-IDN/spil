@@ -39,6 +39,56 @@ and [Business Intelligence (IÐN610M)](https://github.com/HI-IDN/IDN610M).
 > mirror of BGG's database — the docs site is static content regenerated at
 > each refresh, alongside scripts, datasets, and teaching examples.
 
+## Install and use
+
+`spil` is a small Python package (standard library only, Python 3.10+):
+
+```bash
+pip install git+https://github.com/HI-IDN/spil.git
+```
+
+Get a token from your own
+[registered BGG application](https://boardgamegeek.com/applications), then
+either set it as `BGG_TOKEN` or put it in a `.bgg_token` file in the folder
+you run from (never commit it). Sync a user's plays, collection and game links:
+
+```bash
+spil-sync USERNAME                  # writes ./data/*.csv and ./data/bgg.sqlite
+spil-sync USERNAME --data-dir out   # somewhere else
+spil-sync USERNAME --skip-links     # skip expansion/reimplementation lookups
+```
+
+Or from Python:
+
+```python
+from pathlib import Path
+from spil import sync, build_sqlite
+from spil.bgg import load_token
+
+sync("USERNAME", Path("data"), load_token())
+```
+
+The CSVs are stably sorted, so each re-sync gives a minimal git diff. Every
+sync fetches everything from scratch, which also picks up edited and deleted
+plays. The SQLite database is a disposable copy rebuilt from the CSVs.
+
+For a personal use case built on this package, see
+[tungufoss/spil](https://tungufoss.github.io/spil/): a weekly GitHub Action
+syncs one user's data and publishes a Quarto report to GitHub Pages.
+
+## Plans
+
+The next step is a network of Icelandic board gamers, starting from a BGG
+guild of Icelandic players. The idea is to collect the same data for each
+member, then:
+
+- find groups who play together, from shared plays
+- measure how connected everyone is
+- suggest connections between players, based on overlapping plays and
+  collections
+
+This is not started yet. Members would be included by consent only.
+
 ## Data attribution
 
 Data is sourced from [BoardGameGeek](https://boardgamegeek.com) via their XML

@@ -1,0 +1,81 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    # Referenced from CSS (mask-image), which Quarto does not scan
+    - styles/hi-watermark.css
+    - img/hi/hi_logo.svg
+
+lang: en
+
+website:
+  title: "Spil"
+  description: "Real-world tabletop game datasets for teaching, built from the BoardGameGeek XML API"
+  site-url: https://hi-idn.github.io/spil/
+  repo-url: https://github.com/HI-IDN/spil
+  repo-subdir: docs
+  repo-actions: [edit, issue]
+  favicon: img/hi/favicon.svg
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: img/hi/hi_named_logo-is.svg
+    logo-alt: "Háskóli Íslands"
+    background: primary
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Get started
+        href: install.qmd
+      - text: Guide
+        href: usage.qmd
+      - text: Reference
+        href: reference.qmd
+    right:
+      - icon: github
+        href: https://github.com/HI-IDN/spil
+        aria-label: Source on GitHub
+  sidebar:
+    style: floating
+    collapse-level: 1
+    contents:
+      - index.qmd
+      - section: "Getting started"
+        contents:
+          - install.qmd
+          - quickstart.qmd
+      - section: "Guide"
+        contents:
+          - usage.qmd
+          - examples.qmd
+      - section: "Reference"
+        contents:
+          - reference.qmd
+      - plans.qmd
+  page-footer:
+    left: >
+      Data © [BoardGameGeek](https://boardgamegeek.com), used under a
+      non-commercial license · Industrial Engineering, University of Iceland
+    right: >
+      <a href="https://boardgamegeek.com" class="pbgg-footer" title="Powered by BGG">
+        <img src="img/bgg/powered-by-bgg.png" alt="Powered by BGG">
+      </a>
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles/hi-site.scss
+    css:
+      - styles/hi-watermark.css
+      - styles/spil.css
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    link-external-icon: false

@@ -1,1 +1,19 @@
-site/
+/docs/_site/
+/docs/.quarto/
+
+# BGG credentials -- never commit
+.bgg_token
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# local sync output
+data/bgg.sqlite
+
+# old MkDocs build output
+/site/

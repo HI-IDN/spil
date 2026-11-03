@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spil"
+version = "0.1.0"
+description = "Real-world tabletop game datasets from the BoardGameGeek XML API, for teaching"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://hi-idn.github.io/spil/"
+Source = "https://github.com/HI-IDN/spil"
+
+[project.scripts]
+spil-sync = "spil.bgg:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

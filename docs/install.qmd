@@ -1,0 +1,42 @@
+---
+title: "Install"
+---
+
+Python 3.10 or newer. The package uses only the standard library.
+
+```bash
+pip install git+https://github.com/HI-IDN/spil.git
+```
+
+This installs the `spil` Python package and the `spil-sync` command.
+
+## BGG API token
+
+Since July 2025 the BGG XML API requires a registered application and a Bearer
+token; anonymous requests get HTTP 401.
+
+1. Log in to BGG and go to <https://boardgamegeek.com/applications>
+2. Create an application (choose **Non-commercial**; approval can take a week or more)
+3. Once approved, click **Tokens** next to the application and create a token
+4. Make it available to `spil-sync`, either way works:
+
+```bash
+# a: environment variable
+export BGG_TOKEN="your-token"
+
+# b: a .bgg_token file in the folder you run from; prompts without echoing
+python -c "import getpass,pathlib; pathlib.Path('.bgg_token').write_text(getpass.getpass('BGG token: ').strip(), encoding='utf-8')"
+```
+
+::: {.callout-warning}
+Never commit the token. Add `.bgg_token` to your `.gitignore`. In GitHub
+Actions, store it as a repository secret named `BGG_TOKEN`.
+:::
+
+## From source
+
+```bash
+git clone git@github.com:HI-IDN/spil.git
+cd spil
+pip install -e .
+```

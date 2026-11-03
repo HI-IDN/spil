@@ -1,0 +1,43 @@
+---
+title: "Reference"
+---
+
+## `spil.sync(username, data_dir, token, *, links=True, db=True)`
+
+Fetch everything for one BGG user and write it into `data_dir`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `username` | `str` | BoardGameGeek username |
+| `data_dir` | `Path` | Output folder, created if missing |
+| `token` | `str` | BGG application token |
+| `links` | `bool` | Also fetch expansion/reimplementation links (`item_links.csv`) |
+| `db` | `bool` | Rebuild `bgg.sqlite` from the CSVs afterwards |
+
+## `spil.build_sqlite(data_dir)`
+
+Rebuild `data_dir/bgg.sqlite` with one table per CSV in `data_dir`. Returns
+the database path. All columns are stored as text, as in the CSVs.
+
+## `spil.bgg.load_token()`
+
+Return the token from the `BGG_TOKEN` environment variable, or from a
+`.bgg_token` file in the current directory. Exits with a message if neither
+is set.
+
+## Lower-level functions
+
+All in `spil.bgg`, each taking the token as the last argument:
+
+| Function | Returns |
+|---|---|
+| `fetch_collection(username, token)` | Collection rows, base games and expansions |
+| `fetch_plays(username, token)` | `(plays, players)` rows, paged 100 at a time |
+| `fetch_item_links(game_ids, token)` | Link rows for the given game IDs, 20 per request |
+| `fetch_xml(path, params, token)` | Parsed XML for any XML API2 endpoint, with retries on 202, 429 and 5xx |
+
+## Requests and limits
+
+`spil-sync` pauses two seconds between requests and backs off on HTTP 429 and
+5xx, up to ten attempts per request. HTTP 401 means the token was rejected;
+check that the application is approved.

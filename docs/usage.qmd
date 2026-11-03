@@ -1,0 +1,48 @@
+---
+title: "Usage"
+---
+
+## Command line
+
+| Command | What it does |
+|---|---|
+| `spil-sync USERNAME` | Fetch collection, plays and game links; rebuild the database |
+| `spil-sync USERNAME --data-dir out` | Write somewhere other than `./data` |
+| `spil-sync USERNAME --skip-links` | Skip the expansion/reimplementation lookups |
+| `spil-sync USERNAME --skip-db` | Write the CSVs only |
+
+## From Python
+
+```{.python filename="sync_me.py"}
+from pathlib import Path
+
+from spil import build_sqlite, sync
+from spil.bgg import load_token
+
+sync("USERNAME", Path("data"), load_token())
+```
+
+## Data layout
+
+| File | Contents |
+|---|---|
+| `collection.csv` | One row per collection item: own/want/wishlist flags, the user's rating, BGG rank |
+| `plays.csv` | One row per logged play: date, game, quantity, length, location, comments |
+| `play_players.csv` | One row per player per play: name, colour, score, win, new to the game |
+| `item_links.csv` | Expansion and reimplementation links for every collected or played game |
+| `bgg.sqlite` | One table per CSV, rebuilt from them on every sync |
+
+The CSVs are the source of truth. Rows are stably sorted, so committing them
+to git gives a minimal, readable diff after each sync. The SQLite database is a
+disposable copy for querying; don't commit it.
+
+## How re-syncing works
+
+Every sync fetches everything from scratch and overwrites the CSVs. Nothing
+records when the last sync ran. That is deliberate: BGG lets users edit and
+delete old plays and ratings, which an incremental sync would miss.
+
+::: {.callout-warning}
+`play_players.csv` holds the names and BGG usernames of everyone the user
+played with, not only the user. Think before publishing it.
+:::

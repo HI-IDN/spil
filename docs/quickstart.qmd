@@ -1,0 +1,20 @@
+---
+title: "Quickstart"
+---
+
+From install to a queryable database of one user's plays.
+
+```bash
+pip install git+https://github.com/HI-IDN/spil.git
+spil-sync USERNAME
+sqlite3 data/bgg.sqlite "SELECT game_name, SUM(quantity) AS plays FROM plays GROUP BY game_id ORDER BY plays DESC LIMIT 10"
+```
+
+`spil-sync` writes four CSV files and a SQLite database to `./data`. A user
+with a couple of thousand plays takes a few minutes, because the sync pauses
+between requests to be polite to BGG.
+
+::: {.callout-tip}
+The CSVs are the part worth keeping in git. See the [guide](usage.qmd) for
+the data layout and how re-syncing works.
+:::

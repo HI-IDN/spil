@@ -1,10 +1,14 @@
-# Spil
+---
+title: "Spil"
+---
 
 Real-world datasets from the [BoardGameGeek](https://boardgamegeek.com) XML API,
 built for teaching at the Industrial Engineering Department, University of Iceland.
 
-!!! note "Status"
-    Placeholder — awaiting approval of our BGG XML API application.
+```bash
+pip install git+https://github.com/HI-IDN/spil.git
+spil-sync USERNAME
+```
 
 ## Why *spil*?
 
@@ -24,20 +28,21 @@ and [Business Intelligence (IÐN610M)](https://github.com/HI-IDN/IDN610M).
 
 ## Scope
 
-- **Fetch scripts** that download board game data (plays, collections, game
-  metadata) from the BGG XML API. The scripts contain no credentials: anyone
-  running them must supply their own API token from their own
+- **A Python package** that downloads board game data (plays, collections,
+  game links) from the BGG XML API. It contains no credentials: anyone running
+  it must supply their own API token from their own
   [registered BGG application](https://boardgamegeek.com/applications).
-- **Derived datasets** (CSV) committed to the repository and refreshed roughly
-  once a year before semester start. Students work with these prepared
-  datasets and do not query the API themselves.
-- **A report** of worked examples built from the datasets — this site — updated
-  on the same yearly cadence.
+- **Derived datasets** (CSV), refreshed roughly once a year before semester
+  start. Students work with these prepared datasets and do not query the API
+  themselves.
+- **Worked examples** built from the datasets, published on this site and
+  updated on the same yearly cadence.
 
-!!! info "Out of scope"
-    No dynamic service, no live API-backed website, and no mirror of BGG's
-    database — this site is static content regenerated at each refresh,
-    alongside scripts, datasets, and teaching examples.
+::: {.callout-note title="Out of scope"}
+No dynamic service, no live API-backed website, and no mirror of BGG's
+database. This site is static content regenerated at each refresh, alongside
+the package, datasets and teaching examples.
+:::
 
 ## Data attribution
 

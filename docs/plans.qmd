@@ -1,0 +1,16 @@
+---
+title: "Plans"
+---
+
+The next step is a network of Icelandic board gamers, starting from a BGG
+guild of Icelandic players. The idea is to collect the same data for each
+member, then:
+
+- find groups who play together, from shared plays
+- measure how connected everyone is
+- suggest connections between players, based on overlapping plays and
+  collections
+
+::: {.callout-note}
+Not started yet. Members would be included by consent only.
+:::

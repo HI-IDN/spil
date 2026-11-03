@@ -1,0 +1,33 @@
+/* Site-specific additions on top of the quarto-hi package look
+   (hi-site.scss and hi-watermark.css, copied from HI-IDN/quarto-hi). */
+
+.nav-footer-left,
+.nav-footer-right {
+  align-items: center;
+  display: flex;
+}
+
+.nav-footer-right {
+  justify-content: flex-end;
+}
+
+.nav-footer a::after,
+.nav-footer a .quarto-external-link {
+  display: none !important;
+}
+
+/* BGG requires the Powered by BGG logo to stay legible; a slim white
+   backing keeps the navy lettering readable on the blue footer. */
+.pbgg-footer {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.38rem;
+}
+
+.pbgg-footer img {
+  display: block;
+  height: 1.45rem;
+  width: auto;
+}

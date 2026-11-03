@@ -1,0 +1,32 @@
+---
+title: "Examples"
+---
+
+## Queries
+
+```{.sql filename="most-played.sql"}
+-- most played games
+SELECT game_name, COUNT(*) AS logged, SUM(quantity) AS plays
+FROM plays GROUP BY game_id ORDER BY plays DESC LIMIT 10;
+```
+
+```{.sql filename="win-rate.sql"}
+-- win rate by game for one player
+SELECT p.game_name, COUNT(*) AS played, SUM(pp.win) AS wins
+FROM play_players pp JOIN plays p USING (play_id)
+WHERE pp.username = 'USERNAME'
+GROUP BY p.game_id ORDER BY played DESC;
+```
+
+```{.sql filename="shelf-of-shame.sql"}
+-- owned but never played
+SELECT name FROM collection WHERE own = '1' AND num_plays = '0';
+```
+
+## A personal report site
+
+[tungufoss/spil](https://tungufoss.github.io/spil/) is a use case built on
+this package. A GitHub Action runs `spil-sync` every Monday, commits only the
+changed CSVs, then renders a Quarto report (plays per year, new-to-me games,
+100x1 and 10x10 challenges) and deploys it to GitHub Pages. The token lives in
+a repository secret, and the database and rendered site are never committed.
